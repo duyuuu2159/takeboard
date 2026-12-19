@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "takeboard"
+version = "0.1.0"
+description = "An offline, bilingual run-of-show planner with exact anchor timing and live replanning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Takeboard contributors"}]
+dependencies = []
+keywords = ["podcast", "scheduling", "stage-management", "rundown", "timing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Scheduling",
+]
+
+[project.scripts]
+takeboard = "takeboard.cli:entry"
+
+[tool.setuptools.package-data]
+takeboard = ["demo.json", "desk.css"]

@@ -1,0 +1,8 @@
+id,title,duration,min,max,weight,gap,at,owner,notes
+bell,Harbour bells · 港口钟声,01:20,,,,10,,Lin,Fade up the pier mic · 推起码头话筒
+route,Route 7 field tape · 七号线录音,05:00,04:00,06:00,2,15,,Jin,Cut at a wave break · 在浪声间隙切出
+map,A map in sound · 声音地图,03:00,02:30,03:30,,15,,Lin,Read the next crossing · 播报下一班船
+live,Bridge call · 船长连线,07:00,05:30,08:00,,30,19:40,Rui,Open return feed · 打开返送
+letters,Letters from shore · 岸上来信,06:30,04:30,07:00,3,15,,Jin,Drop the last letter first · 优先删去末封
+tide,Tide bulletin · 潮汐简报,01:15,,,,15,19:54,Rui,Use the recorded ident · 播放录制台标
+home,The last boat · 末班船,04:00,03:00,04:10,,,,Lin,Leave the horn in the clear · 让汽笛自然收尾

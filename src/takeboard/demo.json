@@ -1,0 +1,21 @@
+{
+  "title": "Night Ferry · 夜航电台",
+  "start": "19:30",
+  "end": "20:00",
+  "cues": [
+    {"id":"bell", "title":"Harbour bells · 港口钟声", "duration":"01:20", "gap":10,
+     "owner":"Lin", "notes":"Fade up the pier mic · 推起码头话筒"},
+    {"id":"route", "title":"Route 7 field tape · 七号线录音", "duration":"05:00", "min":"04:00", "max":"06:00", "weight":2, "gap":15,
+     "owner":"Jin", "notes":"Cut at a wave break · 在浪声间隙切出"},
+    {"id":"map", "title":"A map in sound · 声音地图", "duration":"03:00", "min":"02:30", "max":"03:30", "gap":15,
+     "owner":"Lin", "notes":"Read the next crossing · 播报下一班船"},
+    {"id":"live", "title":"Bridge call · 船长连线", "at":"19:40", "duration":"07:00", "min":"05:30", "max":"08:00", "gap":30,
+     "owner":"Rui", "notes":"Open return feed · 打开返送"},
+    {"id":"letters", "title":"Letters from shore · 岸上来信", "duration":"06:30", "min":"04:30", "max":"07:00", "weight":3, "gap":15,
+     "owner":"Jin", "notes":"Drop the last letter first · 优先删去末封"},
+    {"id":"tide", "title":"Tide bulletin · 潮汐简报", "at":"19:54", "duration":"01:15", "gap":15,
+     "owner":"Rui", "notes":"Use the recorded ident · 播放录制台标"},
+    {"id":"home", "title":"The last boat · 末班船", "duration":"04:00", "min":"03:00", "max":"04:10",
+     "owner":"Lin", "notes":"Leave the horn in the clear · 让汽笛自然收尾"}
+  ]
+}

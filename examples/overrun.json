@@ -1,0 +1,11 @@
+{
+  "title": "Paper Theatre · 纸上剧场",
+  "start": "23:55",
+  "end": "24:15",
+  "cues": [
+    {"id":"dawn", "title":"Opening shadow · 序幕", "duration":"04:15", "min":"04:00", "gap":"00:20", "owner":"Ari"},
+    {"id":"fold", "title":"Scene change · 换景", "duration":"01:00", "owner":"Mo"},
+    {"id":"bell", "title":"Midnight bell · 午夜钟", "at":"24:00", "duration":"00:20", "owner":"Niko"},
+    {"id":"flight", "title":"Paper birds · 纸鸟", "duration":"14:40", "min":"13:00", "owner":"Ari"}
+  ]
+}

@@ -1,0 +1,107 @@
+/* Run-of-show sheets should remain useful with print backgrounds disabled. */
+:root {
+  --ink:#182d39; --muted:#506574; --line:#d6e0e3; --sea:#006d64;
+  --ice:#e9f1f3; --orange:#b13e1d; --red:#9b1936;
+  color:var(--ink); font:15px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; background:#e6e9e8;
+}
+* {box-sizing:border-box}
+body,h1,h2,dl,dd,ul {margin:0}
+body {padding:32px 3vw}
+main {max-width:1100px; margin:auto; background:#fff; padding:30px 38px; border-top:6px solid var(--ink);
+      box-shadow:0 12px 35px #263e4910; overflow-wrap:anywhere}
+.mast,.headline,.window,footer {display:flex; align-items:center; justify-content:space-between; gap:12px}
+.mast {color:var(--muted); font-size:.8rem; text-transform:uppercase; font-weight:700; letter-spacing:.09em}
+.word {display:flex; gap:9px; align-items:center; color:var(--ink); font-size:1.2rem; text-transform:none; letter-spacing:-.04em}
+.word i {width:22px; height:22px; border-block:4px solid var(--sea); transform:skewX(-20deg); display:grid; align-items:center}
+.word i::before {content:""; border-top:4px solid var(--sea); width:70%}
+.headline {margin-block:18px 22px}
+h1 {font-size:clamp(1.7rem,3.8vw,2.8rem); font-weight:700; line-height:1.18; letter-spacing:-.035em}
+.status {border:1px solid; border-radius:4px; padding:5px 10px; white-space:nowrap; font-size:.9rem}
+.good,.stretch,.actual {color:var(--sea)}
+.bad {color:var(--red)}
+dl {display:grid; grid-template-columns:repeat(5,1fr); margin-bottom:16px}
+dl div:not(:first-child) {border-left:1px solid var(--line); padding-left:20px}
+dt,thead {color:var(--muted); font-weight:600; font-size:.8rem}
+dd {font:600 1.5rem/1.4 "Cascadia Mono",Consolas,monospace}
+.band {display:flex; height:6px; overflow:hidden}
+.band span + span {box-shadow:inset 2px 0 #fff}
+.band span {flex-basis:0}
+.tone0 {background:var(--sea)}
+.tone1 {background:#427ead}
+.tone2 {background:#c98034}
+.late {background:var(--red)}
+aside {margin-top:16px; color:var(--red); padding:10px 14px; background:#fff0f1; border-left:4px solid}
+ul {padding-left:18px}
+section {margin-top:24px}
+.window {padding:10px 12px; background:var(--ice); font-size:.9rem; break-after:avoid}
+.window strong {margin-left:8px}
+h2 {font-size:1rem}
+.tag {color:var(--sea); font-family:Consolas,monospace}
+table {border-collapse:collapse; table-layout:fixed; width:100%; text-align:left}
+th,td {padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th {padding-block:7px; font-weight:600}
+thead th:nth-child(1) {width:5%}
+thead th:nth-child(2) {width:13%}
+thead th:nth-child(4) {width:10%}
+thead th:nth-child(5) {width:14%}
+thead th:nth-child(6) {width:14%}
+thead th:nth-child(7) {width:14%}
+tbody th {font-weight:600}
+tr {break-inside:avoid}
+tbody tr:hover {background:#fafcfb}
+small,.index,em,.cue-id {font-size:.83rem; color:var(--muted); font-weight:400}
+small,em {display:block; margin-top:2px}
+em,.cut,.delta,.hold {color:var(--orange); font-style:normal}
+.delta {font-size:.83rem; margin-left:3px}
+.clock b,.length b:first-child,.gap span {font:600 1.07rem/1.35 "Cascadia Mono",Consolas,monospace}
+.clock small,.limit {font-family:Consolas,monospace}
+.cue-id {font-family:Consolas,monospace; margin-right:7px; font-size:.85rem}
+.dim {color:#758690}
+.key {font-size:.83rem; color:var(--muted); margin:16px 0 0}
+footer {margin-top:1rem; color:var(--muted); font-size:.8rem; flex-wrap:wrap}
+@media screen and (max-width:860px) {
+  body {padding:0}
+  main {padding:24px 20px; box-shadow:none}
+  dd {font-size:1.2rem}
+  dl div:not(:first-child) {padding-left:10px}
+}
+@media screen and (max-width:720px) {
+  :root {font-size:14px}
+  .mast,.headline,.window {flex-wrap:wrap; gap:8px}
+  dl {grid-template-columns:repeat(6,1fr); row-gap:10px}
+  dl div {grid-column:span 2}
+  dl div:nth-child(-n+2) {grid-column:span 3}
+  dl div:nth-child(3) {padding-left:0; border:0}
+  .window {padding:8px}
+  .window strong {display:block; margin-left:0}
+  table,tbody {display:block}
+  thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  tbody tr {position:relative; display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:15px 0; border-bottom:1px solid var(--line)}
+  th,td {padding:0; border:0}
+  .index {position:absolute; left:0; top:15px}
+  .clock {grid-column:1/3; justify-self:end; margin-left:42px}
+  .clock small,em {display:inline; margin-left:5px}
+  .clock small::before {content:"→ "}
+  tbody th {grid-column:1/3; font-size:1.12rem}
+  [data-label]::before {content:attr(data-label); display:block; margin-bottom:2px; color:var(--muted); font-size:.8rem}
+  .limit::before {font-family:"Segoe UI",sans-serif}
+  .delta {display:inline; margin-left:4px}
+}
+@page {size:auto; margin:12mm}
+@media print {
+  :root {font-size:9pt; background:#fff; color:#111; --muted:#444; --line:#bbb}
+  body,main {padding:0; box-shadow:none; border:0}
+  .headline {margin-block:6pt 10pt}
+  h1 {font-size:18pt}
+  dl {margin-bottom:6pt}
+  section {margin-top:10pt}
+  .window {border-block:1pt solid; padding:4pt; break-after:avoid}
+  .band {display:none}
+  th,td,thead th {padding:4pt}
+  thead th:nth-child(2) {width:12%}
+  thead th:nth-child(4) {width:8%}
+  thead th:nth-child(6),thead th:nth-child(7) {width:13%}
+  small {margin-top:1pt}
+  footer {margin-top:8pt}
+}
