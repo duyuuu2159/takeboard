@@ -104,6 +104,9 @@ takeboard examples/overrun.json -o overnight.html
 
 ## 输出与集成
 
+现场用 `takeboard --demo --through live=19:49 --lang zh` 查看中文时间表。示例中到潮汐简报还剩 14 分钟，最短需要 14 分 15 秒，因此最早只能在 19:54:15 开始，退出码为 1。节目名和备注保留原文。切换语言不会改动 CSV、HTML 或 JSON 内容。
+
+- `takeboard --help-zh` 显示完整中文参数说明；`takeboard --help` 显示英文帮助。
 - 默认输出双语文本。可用 `-f text|html|json|csv`，或通过 `-o` 文件扩展名自动判断。警告写入标准错误。
 - **0**：所有固定时刻都守住。**1**：报告已生成，但至少一个时刻失守。**2**：参数、输入或读写错误。
 - 目标文件已存在时必须显式使用 `--force`；禁止覆盖输入、其硬链接或符号链接目标。

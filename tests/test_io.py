@@ -84,6 +84,7 @@ class Parsing(unittest.TestCase):
                        {"title": "  "}, {"duration": 0}, {"weight": 0},
                        {"weight": 10001}, {"minimum": 6}, {"maximum": 4},
                        {"gap": -1}, {"owner": "\x1b"}, {"notes": "a\nb"},
+                       {"notes": "a\u2028b"}, {"notes": "a\u2029b"},
                        {"notes": "a" * 1201}, {"at": -1}):
             with self.subTest(kwargs=kwargs), self.assertRaises(SpecError):
                 Cue(**({"id": "ok", "title": "Title", "duration": 5} | kwargs))
@@ -114,6 +115,22 @@ class Tags(HTMLParser):
 
 
 class Reports(unittest.TestCase):
+    def test_chinese_conflict(self):
+        result = plan(self.show, through=("live", clock("19:49")))
+        report = text_report(result, zh=True)
+        self.assertIn("晚点 00:15", report)
+        self.assertIn("可用 14:00 · 最早 19:54:15", report)
+        self.assertIn("余量 -00:15", report)
+        self.assertNotIn("CONFLICT", report)
+        self.assertIn("CONFLICT", text_report(result))
+
+    def test_chinese_preserves_programme_words(self):
+        show = load_show(DEMO, "json", title="Hold 等待 / Limit 保点切出")
+        report = text_report(plan(show), zh=True)
+        self.assertIn("Hold 等待 / Limit 保点切出 | 准点", report)
+        self.assertIn("7 个环节", report)
+        self.assertIn("Δ 相对原长", report)
+
     def setUp(self):
         self.show = load_show(DEMO, "json")
         self.result = plan(self.show, through=("live", clock("19:48")))

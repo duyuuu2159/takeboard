@@ -117,6 +117,9 @@ the last window keeps its nominal durations.
 
 ## Output contract
 
+Use `takeboard --demo --through live=19:49 --lang zh` for Chinese console labels and conflict diagnostics. User-supplied titles, notes and all machine exports are preserved. Omit the flag to keep bilingual output.
+
+- `takeboard --help` prints English usage; use `takeboard --help-zh` for Chinese.
 - Default: bilingual text on stdout. Use `-f text|html|json|csv`, or provide
   `-o` and let the extension choose. Warnings go to stderr.
 - **Exit 0**: no missed clocks. **1**: report produced, at least one missed

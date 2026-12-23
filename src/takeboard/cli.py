@@ -29,6 +29,9 @@ def _parser() -> argparse.ArgumentParser:
         allow_abbrev=False,
     )
     p.add_argument("--version", action="version", version=f"Takeboard {__version__}")
+    p.add_argument("--help-zh", action="store_true", help="print Chinese help and exit")
+    p.add_argument("--lang", choices=("zh", "zh-CN", "bilingual"), default="bilingual",
+                   help="text labels and warnings: Chinese or bilingual")
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("input", nargs="?", type=Path, help="UTF-8 .csv or .json show")
     source.add_argument("--demo", action="store_true", help="plan the bundled Night Ferry show")
@@ -45,6 +48,32 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("-o", "--output", type=Path, help="write UTF-8 to file instead of stdout")
     p.add_argument("--force", action="store_true", help="replace an existing report, never the input")
     return p
+
+
+def _help_zh() -> str:
+    return """用法：takeboard [选项] (--demo | --sample | 输入文件)
+
+为节目流程安排时长、保护硬性时点，并在现场超时后重新规划。
+输入文件：UTF-8 编码的 .csv 或 .json 节目单。
+
+选项：
+  -h, --help              显示英文帮助并退出
+  --help-zh               显示本中文帮助并退出
+  --lang zh               用中文显示文本报告及冲突提示，保留原始节目内容
+  --version               显示版本号并退出
+  --demo                  规划内置的《夜航电台》示例
+  --sample                导出可编辑的示例 JSON，不生成报告
+  --title 标题            指定节目标题
+  --start HH:MM[:SS]      开始时刻（CSV 必填）
+  --end HH:MM[:SS]        硬性结束时刻（包括最后一段间隔）
+  --actual ID=MM:SS       填入已完成环节的实际时长；可重复指定，0 表示跳过
+  --through ID=HH:MM[:SS] 填入当前环节结束时刻（不含之后间隔）
+  -f, --format 格式       text、csv、json 或 html
+  -o, --output 路径       写入 UTF-8 文件；默认写到标准输出
+  --force                 替换已有报告；永不覆盖输入文件
+
+退出码：0 按时完成；1 错过硬性时点（报告仍会写出）；2 输入或 I/O 错误。
+"""
 
 
 def _pair(token: str, where: str) -> tuple[str, str]:
@@ -84,7 +113,10 @@ def _render(args: argparse.Namespace) -> tuple[str, list[str]]:
     fmt = args.format or (_SUFFIX.get(args.output.suffix.lower()) if args.output else "text")
     if not fmt:
         raise SpecError("unknown output suffix: specify --format")
-    warnings = [conflict(result, w) for w in result.windows if w.miss]
+    zh = args.lang in ("zh", "zh-CN")
+    warnings = [conflict(result, w, zh=zh) for w in result.windows if w.miss]
+    if fmt == "text" and zh:
+        return text_report(result, zh=True), warnings
     return _RENDER[fmt](result), warnings
 
 
@@ -113,7 +145,11 @@ def _write(path: Path, source: Path | None, data: bytes, force: bool) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = _parser().parse_args(argv)
+    tokens = sys.argv[1:] if argv is None else argv
+    if "--help-zh" in tokens:
+        sys.stdout.write(_help_zh())
+        return 0
+    args = _parser().parse_args(tokens)
     try:
         if args.force and args.output is None:
             raise SpecError("--force requires --output")

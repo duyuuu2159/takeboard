@@ -35,6 +35,14 @@ class CommandLine(unittest.TestCase):
         self.assertIn("05:15", a[1])
         self.assertIn("19:48:45", a[1])
 
+    def test_chinese_help_is_complete_and_exits_without_a_report(self):
+        code, out, err = self.call("--help-zh")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("用法：takeboard", out)
+        self.assertIn("--actual ID=MM:SS", out)
+        self.assertIn("--force", out)
+        self.assertIn("退出码：0 按时完成", out)
+
     def test_suffix_detection_and_cli_override(self):
         for ext, prefix in (("json", "{"), ("csv", "show,ok"), ("html", "<!doctype html>"),
                             ("HTM", "<!doctype html>"), ("txt", "Night Ferry")):

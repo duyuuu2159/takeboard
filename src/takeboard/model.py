@@ -22,7 +22,7 @@ def checked_text(value: object, where: str, limit: int, *, required: bool = True
         raise SpecError(f"{where}: expected {'non-empty ' if required else ''}text")
     if len(value) > limit:
         raise SpecError(f"{where}: maximum length is {limit} characters")
-    if any(unicodedata.category(c) in ("Cc", "Cs") for c in value):
+    if any(unicodedata.category(c) in ("Cc", "Cs", "Zl", "Zp") for c in value):
         raise SpecError(f"{where}: use a single line without control characters")
     return value
 

@@ -37,16 +37,20 @@ def target_id(result: Plan, w: Window) -> str | None:
     return result.rows[w.limit].cue.id if w.limit < len(result.rows) else None
 
 
-def target_name(result: Plan, w: Window) -> str:
+def target_name(result: Plan, w: Window, *, zh: bool = False) -> str:
     if w.target is None:
-        return "Free end 自由收尾"
-    label = target_id(result, w) or "Finish 收尾"
+        return "自由收尾" if zh else "Free end 自由收尾"
+    label = target_id(result, w) or ("收尾" if zh else "Finish 收尾")
     return f"{label} @ {at(w.target)}"
 
 
-def conflict(result: Plan, w: Window) -> str:
+def conflict(result: Plan, w: Window, *, zh: bool = False) -> str:
     first = result.rows[w.first].cue.id
     last = result.rows[w.limit - 1].cue.id
+    if zh:
+        return (f"{first} → {last}：{target_name(result, w, zh=True)} · "
+                f"晚点 {span(w.miss)} · 最短 {span(w.minimum)} · "
+                f"可用 {span(w.available)} · 最早 {at(w.target + w.miss)}")
     return (f"{first} → {last}: {target_name(result, w)} · "
             f"Late 晚点 {span(w.miss)} · Min 最短 {span(w.minimum)} · "
             f"Budget 可用 {span(w.available)} · Earliest 最早 {at(w.target + w.miss)}")
@@ -107,33 +111,44 @@ def csv_report(result: Plan) -> str:
     return output.getvalue()
 
 
-def text_report(result: Plan) -> str:
+def text_report(result: Plan, *, zh: bool = False) -> str:
     status = "ON TIME 准点" if result.ok else "CONFLICT 冲突"
+    if zh:
+        status = "准点" if result.ok else "冲突"
+    count = f"{len(result.rows)} 个环节" if zh else f"{len(result.rows)} cues 节目"
     lines = [
         f"{result.show.title} | {status}",
-        f"{at(result.show.start)} → {at(result.finish)}  ·  {len(result.rows)} cues 节目",
+        f"{at(result.show.start)} → {at(result.finish)}  ·  {count}",
     ]
     for w in result.windows:
         if w.miss:
-            lines.append("! " + conflict(result, w))
+            lines.append("! " + conflict(result, w, zh=zh))
     live = any(r.state == "actual" for r in result.rows)
     for i, w in enumerate(result.windows, 1):
-        lines.append(f"\n[{i:02}] → {target_name(result, w)}" +
-                     (f"  ! {span(w.miss)} late 晚点" if w.miss else ""))
+        late = f"晚点 {span(w.miss)}" if zh else f"{span(w.miss)} late 晚点"
+        lines.append(f"\n[{i:02}] → {target_name(result, w, zh=zh)}" +
+                     (f"  ! {late}" if w.miss else ""))
         for r in result.rows[w.first:w.limit]:
             owner = f" / {r.cue.owner}" if r.cue.owner else ""
             diff = r.revision if live else r.delta
             delta = f" {span(diff, signed=True)}" if diff else ""
+            state = STATES[r.state].split()[-1] if zh else STATES[r.state]
             lines.append(f"{at(r.start)}–{at(r.stop)}  {span(r.duration)}  "
-                         f"{r.cue.id}  {r.cue.title}{owner}  [{STATES[r.state]}{delta}]")
+                         f"{r.cue.id}  {r.cue.title}{owner}  [{state}{delta}]")
             if r.anchor_limit is not None:
-                lines.append(f"    Limit 保点切出 {at(r.anchor_limit)} · "
-                             f"Margin 余量 {span(r.margin, signed=True)}")
+                limit = "保点切出" if zh else "Limit 保点切出"
+                margin = "余量" if zh else "Margin 余量"
+                lines.append(f"    {limit} {at(r.anchor_limit)} · {margin} {span(r.margin, signed=True)}")
             if r.cue.notes:
                 lines.append("    " + r.cue.notes)
             if r.cue.gap:
-                lines.append(f"    {at(r.stop)}  Changeover 间场 {span(r.cue.gap)}")
+                label = "间场" if zh else "Changeover 间场"
+                lines.append(f"    {at(r.stop)}  {label} {span(r.cue.gap)}")
             if r.hold:
-                lines.append(f"    {at(r.stop + r.cue.gap)}  Hold 等待 {span(r.hold)}")
-    lines.append("\nΔ vs first plan 相对初排" if live else "\nΔ vs nominal 相对原长")
+                label = "等待" if zh else "Hold 等待"
+                lines.append(f"    {at(r.stop + r.cue.gap)}  {label} {span(r.hold)}")
+    if zh:
+        lines.append("\nΔ 相对初排" if live else "\nΔ 相对原长")
+    else:
+        lines.append("\nΔ vs first plan 相对初排" if live else "\nΔ vs nominal 相对原长")
     return "\n".join(lines) + "\n"
