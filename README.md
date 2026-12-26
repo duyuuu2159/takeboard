@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/opensource-lab/tree/main/kits/takeboard). This repository preserves the original versions and history.
+
 # Takeboard
 
 [简体中文](README.zh-CN.md) · [Editable CSV](examples/night-ferry.csv) · [Offline HTML sheet](examples/night-ferry.html) · [Timing model](docs/timing.md)
